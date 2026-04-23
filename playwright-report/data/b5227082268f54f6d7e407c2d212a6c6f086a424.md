@@ -1,0 +1,838 @@
+# Instructions
+
+- Following Playwright test failed.
+- Explain why, be concise, respect Playwright best practices.
+- Provide a snippet of code with the fix, if possible.
+
+# Test info
+
+- Name: tests\product.spec.js >> PRODUCT TESTS >> TC09 Invalid Search
+- Location: tests\product.spec.js:22:3
+
+# Error details
+
+```
+Test timeout of 30000ms exceeded.
+```
+
+```
+Error: page.goto: Test timeout of 30000ms exceeded.
+Call log:
+  - navigating to "https://demo2.openwebcreations.eu/", waiting until "load"
+
+```
+
+# Page snapshot
+
+```yaml
+- generic [active] [ref=e1]:
+  - navigation [ref=e2]:
+    - generic [ref=e3]:
+      - button "$ Currency " [ref=e7] [cursor=pointer]:
+        - strong [ref=e8]: $
+        - text: Currency
+        - generic [ref=e9]: 
+      - list [ref=e11]:
+        - text: 
+        - listitem [ref=e12]:
+          - link " My Account" [ref=e13] [cursor=pointer]:
+            - /url: https://demo2.openwebcreations.eu/index.php?route=account/account
+            - generic [ref=e14]: 
+            - text: My Account
+        - listitem [ref=e16]:
+          - link " Wish List (0)" [ref=e17] [cursor=pointer]:
+            - /url: https://demo2.openwebcreations.eu/index.php?route=account/wishlist
+            - generic [ref=e18]: 
+            - text: Wish List (0)
+        - listitem [ref=e19]:
+          - link " Compare Products (0)" [ref=e20] [cursor=pointer]:
+            - /url: https://demo2.openwebcreations.eu/index.php?route=product/compare
+            - generic [ref=e21]: 
+            - text: Compare Products (0)
+        - listitem [ref=e22]:
+          - link " Shopping Cart" [ref=e23] [cursor=pointer]:
+            - /url: https://demo2.openwebcreations.eu/index.php?route=checkout/cart
+            - generic [ref=e24]: 
+            - text: Shopping Cart
+        - listitem [ref=e25]:
+          - link " Checkout" [ref=e26] [cursor=pointer]:
+            - /url: https://demo2.openwebcreations.eu/index.php?route=checkout/checkout
+            - generic [ref=e27]: 
+            - text: Checkout
+  - banner [ref=e28]:
+    - generic [ref=e30]:
+      - link "Open Web Creations Demo" [ref=e33] [cursor=pointer]:
+        - /url: https://demo2.openwebcreations.eu
+        - img "Open Web Creations Demo" [ref=e34]
+      - generic [ref=e36]:
+        - textbox "Search" [ref=e37]
+        - button "" [ref=e39] [cursor=pointer]:
+          - generic [ref=e40]: 
+      - button " 0 item(s) - $0.00" [ref=e43] [cursor=pointer]:
+        - generic [ref=e44]: 
+        - text: 0 item(s) - $0.00
+  - navigation [ref=e46]:
+    - generic: 
+    - list [ref=e48]:
+      - listitem [ref=e49]:
+        - link "" [ref=e50] [cursor=pointer]:
+          - /url: https://demo2.openwebcreations.eu
+      - listitem [ref=e51]:
+        - link "Brands" [ref=e52] [cursor=pointer]:
+          - /url: https://demo2.openwebcreations.eu/index.php?route=product/manufacturer
+      - listitem [ref=e53]:
+        - link "Desktops" [ref=e54] [cursor=pointer]:
+          - /url: https://demo2.openwebcreations.eu/index.php?route=product/category&path=20
+      - listitem [ref=e55]:
+        - link "Laptops & Notebooks" [ref=e56] [cursor=pointer]:
+          - /url: https://demo2.openwebcreations.eu/index.php?route=product/category&path=18
+      - listitem [ref=e57]:
+        - link "Components" [ref=e58] [cursor=pointer]:
+          - /url: https://demo2.openwebcreations.eu/index.php?route=product/category&path=25
+      - listitem [ref=e59]:
+        - link "Tablets" [ref=e60] [cursor=pointer]:
+          - /url: https://demo2.openwebcreations.eu/index.php?route=product/category&path=57
+      - listitem [ref=e61]:
+        - link "Phones & PDAs" [ref=e62] [cursor=pointer]:
+          - /url: https://demo2.openwebcreations.eu/index.php?route=product/category&path=24
+      - listitem [ref=e63]:
+        - 'link "Cameras {fragment config_name}" [ref=e64] [cursor=pointer]':
+          - /url: https://demo2.openwebcreations.eu/index.php?route=product/category&path=33
+      - listitem [ref=e65]:
+        - link "MP3 Players" [ref=e66] [cursor=pointer]:
+          - /url: https://demo2.openwebcreations.eu/index.php?route=product/category&path=34
+  - generic [ref=e69]:
+    - generic [ref=e70]:
+      - generic [ref=e72]:
+        - link "Full Featured Replace Bundle" [ref=e75] [cursor=pointer]:
+          - /url: https://shop.openwebcreations.eu/full-featured-anywhere-bundle
+          - img "Full Featured Replace Bundle" [ref=e76]
+        - link "EU VAT Compliant" [ref=e79] [cursor=pointer]:
+          - /url: https://shop.openwebcreations.eu/eu-vat-compliant
+          - img "EU VAT Compliant" [ref=e80]
+        - generic:
+          - generic:
+            - link "Store Company ID/VAT/IBAN/BIC":
+              - /url: https://shop.openwebcreations.eu/all-products/store-company-id-vat-bank-on-invoice-and-contactpage
+              - img "Store Company ID/VAT/IBAN/BIC"
+        - generic:
+          - generic:
+            - link "Keyword Links Anywhere":
+              - /url: https://shop.openwebcreations.eu/keyword-links-anywhere
+              - img "Keyword Links Anywhere"
+        - generic:
+          - generic:
+            - link "Reusable Text/HTML Fragments Anywhere":
+              - /url: https://shop.openwebcreations.eu/reusable-texthtml-fragments-anywhere
+              - img "Reusable Text/HTML Fragments Anywhere"
+      - generic [ref=e81]:
+        - generic:
+          - generic [ref=e94] [cursor=pointer]: 
+          - generic [ref=e96] [cursor=pointer]: 
+    - heading "Featured" [level=3] [ref=e97]
+    - generic [ref=e98]:
+      - generic [ref=e100]:
+        - generic:
+          - link "MacBook":
+            - /url: https://demo2.openwebcreations.eu/index.php?route=product/product&product_id=43
+            - img "MacBook"
+        - generic [ref=e101]:
+          - generic [ref=e103]: 
+          - generic [ref=e104]:
+            - text: 400+
+            - generic [ref=e105] [cursor=pointer]: 
+        - generic [ref=e106]:
+          - generic [ref=e108]: 
+          - generic [ref=e109]:
+            - text: 2-3 Days
+            - generic [ref=e110] [cursor=pointer]: 
+        - generic [ref=e112]:
+          - heading "MacBook" [level=4] [ref=e113]:
+            - link "MacBook" [ref=e114] [cursor=pointer]:
+              - /url: https://demo2.openwebcreations.eu/index.php?route=product/product&product_id=43
+          - generic [ref=e115]:
+            - text: Brand
+            - link "Apple" [ref=e117] [cursor=pointer]:
+              - /url: https://demo2.openwebcreations.eu/index.php?route=product/manufacturer/info&manufacturer_id=8
+          - generic [ref=e119]:
+            - paragraph [ref=e120]: Intel Core 2 Duo processor
+            - paragraph [ref=e121]: Powered by an Intel Core 2 Duo processor at speeds up to ...
+          - paragraph [ref=e122]:
+            - text: $605.00
+            - generic [ref=e123]: "Ex Tax: $500.00"
+          - generic [ref=e124]: "Sold: 0"
+          - generic [ref=e125]: "Viewed: 4482"
+        - generic [ref=e126]:
+          - button " Add to Cart" [ref=e127] [cursor=pointer]:
+            - generic [ref=e128]: 
+            - text: Add to Cart
+          - button "" [ref=e129] [cursor=pointer]:
+            - generic [ref=e130]: 
+          - button "" [ref=e131] [cursor=pointer]:
+            - generic [ref=e132]: 
+      - generic [ref=e134]:
+        - generic [ref=e135]:
+          - generic:
+            - paragraph: Super SALE!
+        - generic:
+          - link "iPhone":
+            - /url: https://demo2.openwebcreations.eu/index.php?route=product/product&product_id=40
+            - img "iPhone"
+        - generic [ref=e136]:
+          - generic [ref=e138]: 
+          - text: "83"
+        - generic [ref=e139]:
+          - generic [ref=e141]: 
+          - generic [ref=e142]:
+            - text: 2-3 Days
+            - generic [ref=e143] [cursor=pointer]: 
+        - generic [ref=e145]:
+          - heading "iPhone" [level=4] [ref=e146]:
+            - link "iPhone" [ref=e147] [cursor=pointer]:
+              - /url: https://demo2.openwebcreations.eu/index.php?route=product/product&product_id=40
+          - generic [ref=e148]:
+            - text: Brand
+            - link "Apple" [ref=e150] [cursor=pointer]:
+              - /url: https://demo2.openwebcreations.eu/index.php?route=product/manufacturer/info&manufacturer_id=8
+          - paragraph [ref=e152]:
+            - img [ref=e153]
+            - text: iPhone is a revolutionary new mobile phone that allows you to make a call by simply tapping a na...
+          - paragraph [ref=e154]:
+            - text: $109.99 $122.21
+            - generic [ref=e155]: "Ex Tax: $90.90"
+          - generic [ref=e156]: "Sold: 0"
+          - generic [ref=e157]: "Viewed: 7184"
+        - generic [ref=e158]:
+          - button " Add to Cart" [ref=e159] [cursor=pointer]:
+            - generic [ref=e160]: 
+            - text: Add to Cart
+          - button "" [ref=e161] [cursor=pointer]:
+            - generic [ref=e162]: 
+          - button "" [ref=e163] [cursor=pointer]:
+            - generic [ref=e164]: 
+      - generic [ref=e166]:
+        - link "Apple Cinema 30\"" [ref=e168] [cursor=pointer]:
+          - /url: https://demo2.openwebcreations.eu/index.php?route=product/product&product_id=42
+          - img "Apple Cinema 30\"" [ref=e169]
+        - generic [ref=e170]:
+          - generic [ref=e172]: 
+          - generic [ref=e173]:
+            - text: Out Of Stock
+            - generic [ref=e174] [cursor=pointer]: 
+        - generic [ref=e175]:
+          - generic [ref=e177]: 
+          - generic [ref=e178]:
+            - text: Pre-Order
+            - generic [ref=e179] [cursor=pointer]: 
+        - generic [ref=e181]:
+          - heading "Apple Cinema 30\"" [level=4] [ref=e182]:
+            - link "Apple Cinema 30\"" [ref=e183] [cursor=pointer]:
+              - /url: https://demo2.openwebcreations.eu/index.php?route=product/product&product_id=42
+          - generic [ref=e184]:
+            - text: Brand
+            - link "Apple" [ref=e186] [cursor=pointer]:
+              - /url: https://demo2.openwebcreations.eu/index.php?route=product/manufacturer/info&manufacturer_id=8
+          - paragraph [ref=e188]: The 30-inch Apple Cinema HD Display delivers an amazing 2560 x 1600 pixel resolution.
+          - paragraph [ref=e189]:
+            - text: $102.85 $121.00
+            - generic [ref=e190]: "Ex Tax: $85.00"
+          - generic [ref=e191]: "Sold: 0"
+          - generic [ref=e192]: "Viewed: 13418"
+        - generic [ref=e193]:
+          - button "Add to Cart" [ref=e194] [cursor=pointer]
+          - button "" [ref=e195] [cursor=pointer]:
+            - generic [ref=e196]: 
+          - button "" [ref=e197] [cursor=pointer]:
+            - generic [ref=e198]: 
+      - generic [ref=e200]:
+        - link "Canon EOS 5D" [ref=e202] [cursor=pointer]:
+          - /url: https://demo2.openwebcreations.eu/index.php?route=product/product&product_id=30
+          - img "Canon EOS 5D" [ref=e203]
+        - generic [ref=e204]:
+          - generic [ref=e206]: 
+          - generic [ref=e207]:
+            - text: Only 4 items left
+            - generic [ref=e208] [cursor=pointer]: 
+        - generic [ref=e209]:
+          - generic [ref=e211]: 
+          - generic [ref=e212]:
+            - text: 2-3 Days
+            - generic [ref=e213] [cursor=pointer]: 
+        - generic [ref=e215]:
+          - heading "Canon EOS 5D" [level=4] [ref=e216]:
+            - link "Canon EOS 5D" [ref=e217] [cursor=pointer]:
+              - /url: https://demo2.openwebcreations.eu/index.php?route=product/product&product_id=30
+          - generic [ref=e218]:
+            - text: Brand
+            - 'link "Canon {fragment config_name}" [ref=e220] [cursor=pointer]':
+              - /url: https://demo2.openwebcreations.eu/index.php?route=product/manufacturer/info&manufacturer_id=9
+          - paragraph [ref=e222]: Canon's press material for the EOS 5D states that it 'defines (a) new D-SLR category', while we'r...
+          - paragraph [ref=e223]:
+            - text: $121.00
+            - generic [ref=e224]: "Ex Tax: $100.00"
+          - generic [ref=e225]: "Sold: 0"
+          - generic [ref=e226]: "Viewed: 6692"
+        - generic [ref=e227]:
+          - button " Add to Cart" [ref=e228] [cursor=pointer]:
+            - generic [ref=e229]: 
+            - text: Add to Cart
+          - button "" [ref=e230] [cursor=pointer]:
+            - generic [ref=e231]: 
+          - button "" [ref=e232] [cursor=pointer]:
+            - generic [ref=e233]: 
+    - generic [ref=e234]:
+      - generic [ref=e236]:
+        - img "NFL" [ref=e239]
+        - img "RedBull" [ref=e242]
+        - generic:
+          - generic:
+            - img "Sony"
+        - img "Coca Cola" [ref=e245]
+        - img "Burger King" [ref=e248]
+        - img "Canon" [ref=e251]
+        - img "Harley Davidson" [ref=e254]
+        - img "Dell" [ref=e257]
+        - generic:
+          - generic:
+            - img "Disney"
+        - img "Starbucks" [ref=e260]
+        - generic:
+          - generic:
+            - img "Nintendo"
+      - generic [ref=e261]:
+        - generic:
+          - generic [ref=e268] [cursor=pointer]: 
+          - generic [ref=e270] [cursor=pointer]: 
+    - heading "Latest" [level=3] [ref=e271]
+    - generic [ref=e272]:
+      - generic [ref=e274]:
+        - generic:
+          - link "EU VAT Compliant":
+            - /url: https://demo2.openwebcreations.eu/index.php?route=product/product&product_id=50
+            - img "EU VAT Compliant"
+        - generic [ref=e275]:
+          - generic [ref=e277]: 
+          - generic [ref=e278]:
+            - text: 400+
+            - generic [ref=e279] [cursor=pointer]: 
+        - generic [ref=e280]:
+          - generic [ref=e282]: 
+          - generic [ref=e283]:
+            - text: 2-3 Days
+            - generic [ref=e284] [cursor=pointer]: 
+        - generic [ref=e286]:
+          - heading "EU VAT Compliant" [level=4] [ref=e287]:
+            - link "EU VAT Compliant" [ref=e288] [cursor=pointer]:
+              - /url: https://demo2.openwebcreations.eu/index.php?route=product/product&product_id=50
+          - generic [ref=e290]: Test EU VAT Compliant downloadable product
+          - paragraph [ref=e291]:
+            - text: $70.93
+            - generic [ref=e292]: "Ex Tax: $70.93"
+          - generic [ref=e293]: "Sold: 0"
+          - generic [ref=e294]: "Viewed: 3233"
+        - generic [ref=e295]:
+          - button " Add to Cart" [ref=e296] [cursor=pointer]:
+            - generic [ref=e297]: 
+            - text: Add to Cart
+          - button "" [ref=e298] [cursor=pointer]:
+            - generic [ref=e299]: 
+          - button "" [ref=e300] [cursor=pointer]:
+            - generic [ref=e301]: 
+      - generic [ref=e303]:
+        - generic:
+          - link "Samsung Galaxy Tab 10.1":
+            - /url: https://demo2.openwebcreations.eu/index.php?route=product/product&product_id=49
+            - img "Samsung Galaxy Tab 10.1"
+        - generic [ref=e304]:
+          - generic [ref=e306]: 
+          - generic [ref=e307]:
+            - text: Out Of Stock
+            - generic [ref=e308] [cursor=pointer]: 
+        - generic [ref=e309]:
+          - generic [ref=e311]: 
+          - generic [ref=e312]:
+            - text: 2-3 Days
+            - generic [ref=e313] [cursor=pointer]: 
+        - generic [ref=e315]:
+          - heading "Samsung Galaxy Tab 10.1" [level=4] [ref=e316]:
+            - link "Samsung Galaxy Tab 10.1" [ref=e317] [cursor=pointer]:
+              - /url: https://demo2.openwebcreations.eu/index.php?route=product/product&product_id=49
+          - paragraph [ref=e320]: Samsung Galaxy Tab 10.1, is the world’s thinnest tablet, measuring 8.6 mm thickness, running w...
+          - paragraph [ref=e321]:
+            - text: $241.99
+            - generic [ref=e322]: "Ex Tax: $199.99"
+          - generic [ref=e323]: "Sold: 0"
+          - generic [ref=e324]: "Viewed: 3809"
+        - generic [ref=e325]:
+          - button "Add to Cart" [ref=e326] [cursor=pointer]
+          - button "" [ref=e327] [cursor=pointer]:
+            - generic [ref=e328]: 
+          - button "" [ref=e329] [cursor=pointer]:
+            - generic [ref=e330]: 
+      - generic [ref=e332]:
+        - generic:
+          - link "iPod Classic":
+            - /url: https://demo2.openwebcreations.eu/index.php?route=product/product&product_id=48
+            - img "iPod Classic"
+        - generic [ref=e333]:
+          - generic [ref=e335]: 
+          - generic [ref=e336]:
+            - text: 400+
+            - generic [ref=e337] [cursor=pointer]: 
+        - generic [ref=e338]:
+          - generic [ref=e340]: 
+          - generic [ref=e341]:
+            - text: 2-3 Days
+            - generic [ref=e342] [cursor=pointer]: 
+        - generic [ref=e344]:
+          - heading "iPod Classic" [level=4] [ref=e345]:
+            - link "iPod Classic" [ref=e346] [cursor=pointer]:
+              - /url: https://demo2.openwebcreations.eu/index.php?route=product/product&product_id=48
+          - generic [ref=e347]:
+            - text: Brand
+            - link "Apple" [ref=e349] [cursor=pointer]:
+              - /url: https://demo2.openwebcreations.eu/index.php?route=product/manufacturer/info&manufacturer_id=8
+          - generic [ref=e352]:
+            - paragraph [ref=e353]:
+              - strong [ref=e354]: More room to move.
+            - paragraph [ref=e355]: With 80GB or 160GB of storage and up to 40 hours of batter...
+          - paragraph [ref=e356]:
+            - text: $121.00
+            - generic [ref=e357]: "Ex Tax: $100.00"
+          - generic [ref=e358]: "Sold: 0"
+          - generic [ref=e359]: "Viewed: 4756"
+        - generic [ref=e360]:
+          - button " Add to Cart" [ref=e361] [cursor=pointer]:
+            - generic [ref=e362]: 
+            - text: Add to Cart
+          - button "" [ref=e363] [cursor=pointer]:
+            - generic [ref=e364]: 
+          - button "" [ref=e365] [cursor=pointer]:
+            - generic [ref=e366]: 
+      - generic [ref=e368]:
+        - generic:
+          - link "HP LP3065":
+            - /url: https://demo2.openwebcreations.eu/index.php?route=product/product&product_id=47
+            - img "HP LP3065"
+        - generic [ref=e369]:
+          - generic [ref=e371]: 
+          - generic [ref=e372]:
+            - text: 400+
+            - generic [ref=e373] [cursor=pointer]: 
+        - generic [ref=e374]:
+          - generic [ref=e376]: 
+          - generic [ref=e377]:
+            - text: 2-3 Days
+            - generic [ref=e378] [cursor=pointer]: 
+        - generic [ref=e380]:
+          - heading "HP LP3065" [level=4] [ref=e381]:
+            - link "HP LP3065" [ref=e382] [cursor=pointer]:
+              - /url: https://demo2.openwebcreations.eu/index.php?route=product/product&product_id=47
+          - generic [ref=e383]:
+            - text: Brand
+            - link "Hewlett-Packard" [ref=e385] [cursor=pointer]:
+              - /url: https://demo2.openwebcreations.eu/index.php?route=product/manufacturer/info&manufacturer_id=7
+          - paragraph [ref=e387]: Stop your co-workers in their tracks with the stunning new 30-inch diagonal HP LP3065 Flat Pan...
+          - paragraph [ref=e388]:
+            - text: $121.00
+            - generic [ref=e389]: "Ex Tax: $100.00"
+          - generic [ref=e390]: "Sold: 0"
+          - generic [ref=e391]: "Viewed: 4742"
+        - generic [ref=e392]:
+          - button " Add to Cart" [ref=e393] [cursor=pointer]:
+            - generic [ref=e394]: 
+            - text: Add to Cart
+          - button "" [ref=e395] [cursor=pointer]:
+            - generic [ref=e396]: 
+          - button "" [ref=e397] [cursor=pointer]:
+            - generic [ref=e398]: 
+    - heading "Specials" [level=3] [ref=e399]
+    - generic [ref=e400]:
+      - generic [ref=e402]:
+        - link "Apple Cinema 30\"" [ref=e404] [cursor=pointer]:
+          - /url: https://demo2.openwebcreations.eu/index.php?route=product/product&product_id=42
+          - img "Apple Cinema 30\"" [ref=e405]
+        - generic [ref=e406]:
+          - generic [ref=e408]: 
+          - generic [ref=e409]:
+            - text: Out Of Stock
+            - generic [ref=e410] [cursor=pointer]: 
+        - generic [ref=e411]:
+          - generic [ref=e413]: 
+          - generic [ref=e414]:
+            - text: Pre-Order
+            - generic [ref=e415] [cursor=pointer]: 
+        - generic [ref=e417]:
+          - heading "Apple Cinema 30\"" [level=4] [ref=e418]:
+            - link "Apple Cinema 30\"" [ref=e419] [cursor=pointer]:
+              - /url: https://demo2.openwebcreations.eu/index.php?route=product/product&product_id=42
+          - generic [ref=e420]:
+            - text: Brand
+            - link "Apple" [ref=e422] [cursor=pointer]:
+              - /url: https://demo2.openwebcreations.eu/index.php?route=product/manufacturer/info&manufacturer_id=8
+          - paragraph [ref=e424]: The 30-inch Apple Cinema HD Display delivers an amazing 2560 x 1600 pixel resolution.
+          - paragraph [ref=e425]:
+            - text: $102.85 $121.00
+            - generic [ref=e426]: "Ex Tax: $85.00"
+          - generic [ref=e427]: "Sold: 0"
+          - generic [ref=e428]: "Viewed: 13418"
+        - generic [ref=e429]:
+          - button "Add to Cart" [ref=e430] [cursor=pointer]
+          - button "" [ref=e431] [cursor=pointer]:
+            - generic [ref=e432]: 
+          - button "" [ref=e433] [cursor=pointer]:
+            - generic [ref=e434]: 
+      - generic [ref=e436]:
+        - generic [ref=e437]:
+          - generic:
+            - paragraph: Super SALE!
+        - generic:
+          - link "HTC Touch HD":
+            - /url: https://demo2.openwebcreations.eu/index.php?route=product/product&product_id=28
+            - img "HTC Touch HD"
+        - generic [ref=e438]:
+          - generic [ref=e440]: 
+          - generic [ref=e441]:
+            - text: 400+
+            - generic [ref=e442] [cursor=pointer]: 
+        - generic [ref=e443]:
+          - generic [ref=e445]: 
+          - generic [ref=e446]:
+            - text: 2-3 Days
+            - generic [ref=e447] [cursor=pointer]: 
+        - generic [ref=e449]:
+          - heading "HTC Touch HD" [level=4] [ref=e450]:
+            - link "HTC Touch HD" [ref=e451] [cursor=pointer]:
+              - /url: https://demo2.openwebcreations.eu/index.php?route=product/product&product_id=28
+          - generic [ref=e452]:
+            - text: Brand
+            - link "HTC" [ref=e454] [cursor=pointer]:
+              - /url: https://demo2.openwebcreations.eu/index.php?route=product/manufacturer/info&manufacturer_id=5
+          - paragraph [ref=e456]: HTC Touch - in High Definition. Watch music videos and streaming content in awe-inspiring high de...
+          - paragraph [ref=e457]:
+            - text: $108.90 $121.00
+            - generic [ref=e458]: "Ex Tax: $90.00"
+          - generic [ref=e459]: "Sold: 0"
+          - generic [ref=e460]: "Viewed: 6864"
+        - generic [ref=e461]:
+          - button " Add to Cart" [ref=e462] [cursor=pointer]:
+            - generic [ref=e463]: 
+            - text: Add to Cart
+          - button "" [ref=e464] [cursor=pointer]:
+            - generic [ref=e465]: 
+          - button "" [ref=e466] [cursor=pointer]:
+            - generic [ref=e467]: 
+      - generic [ref=e469]:
+        - generic [ref=e470]:
+          - generic:
+            - paragraph: Super SALE!
+        - generic:
+          - link "iPhone":
+            - /url: https://demo2.openwebcreations.eu/index.php?route=product/product&product_id=40
+            - img "iPhone"
+        - generic [ref=e471]:
+          - generic [ref=e473]: 
+          - text: "83"
+        - generic [ref=e474]:
+          - generic [ref=e476]: 
+          - generic [ref=e477]:
+            - text: 2-3 Days
+            - generic [ref=e478] [cursor=pointer]: 
+        - generic [ref=e480]:
+          - heading "iPhone" [level=4] [ref=e481]:
+            - link "iPhone" [ref=e482] [cursor=pointer]:
+              - /url: https://demo2.openwebcreations.eu/index.php?route=product/product&product_id=40
+          - generic [ref=e483]:
+            - text: Brand
+            - link "Apple" [ref=e485] [cursor=pointer]:
+              - /url: https://demo2.openwebcreations.eu/index.php?route=product/manufacturer/info&manufacturer_id=8
+          - paragraph [ref=e487]:
+            - img [ref=e488]
+            - text: iPhone is a revolutionary new mobile phone that allows you to make a call by simply tapping a na...
+          - paragraph [ref=e489]:
+            - text: $109.99 $122.21
+            - generic [ref=e490]: "Ex Tax: $90.90"
+          - generic [ref=e491]: "Sold: 0"
+          - generic [ref=e492]: "Viewed: 7184"
+        - generic [ref=e493]:
+          - button " Add to Cart" [ref=e494] [cursor=pointer]:
+            - generic [ref=e495]: 
+            - text: Add to Cart
+          - button "" [ref=e496] [cursor=pointer]:
+            - generic [ref=e497]: 
+          - button "" [ref=e498] [cursor=pointer]:
+            - generic [ref=e499]: 
+      - generic [ref=e501]:
+        - generic [ref=e502]:
+          - generic:
+            - paragraph: Super Sale!
+        - generic:
+          - link "iPod Shuffle":
+            - /url: https://demo2.openwebcreations.eu/index.php?route=product/product&product_id=34
+            - img "iPod Shuffle"
+        - generic [ref=e503]:
+          - generic [ref=e505]: 
+          - generic [ref=e506]:
+            - text: 400+
+            - generic [ref=e507] [cursor=pointer]: 
+        - generic [ref=e508]:
+          - generic [ref=e510]: 
+          - generic [ref=e511]:
+            - text: 2-3 Days
+            - generic [ref=e512] [cursor=pointer]: 
+        - generic [ref=e514]:
+          - heading "iPod Shuffle" [level=4] [ref=e515]:
+            - link "iPod Shuffle" [ref=e516] [cursor=pointer]:
+              - /url: https://demo2.openwebcreations.eu/index.php?route=product/product&product_id=34
+          - generic [ref=e517]:
+            - text: Brand
+            - link "Apple" [ref=e519] [cursor=pointer]:
+              - /url: https://demo2.openwebcreations.eu/index.php?route=product/manufacturer/info&manufacturer_id=8
+          - generic [ref=e521]:
+            - strong [ref=e522]: Born to be worn.
+            - paragraph [ref=e523]: Clip on the worlds most wearable music player and take up to 240 songs ...
+          - paragraph [ref=e524]:
+            - text: $36.30 $121.00
+            - generic [ref=e525]: "Ex Tax: $30.00"
+          - generic [ref=e526]: "Sold: 0"
+          - generic [ref=e527]: "Viewed: 4539"
+        - generic [ref=e528]:
+          - button " Add to Cart" [ref=e529] [cursor=pointer]:
+            - generic [ref=e530]: 
+            - text: Add to Cart
+          - button "" [ref=e531] [cursor=pointer]:
+            - generic [ref=e532]: 
+          - button "" [ref=e533] [cursor=pointer]:
+            - generic [ref=e534]: 
+    - heading "List All Products" [level=3] [ref=e535]
+    - generic [ref=e536]:
+      - generic [ref=e538]:
+        - link "Apple Cinema 30\"" [ref=e540] [cursor=pointer]:
+          - /url: https://demo2.openwebcreations.eu/index.php?route=product/product&product_id=42
+          - img "Apple Cinema 30\"" [ref=e541]
+        - generic [ref=e542]:
+          - generic [ref=e544]: 
+          - generic [ref=e545]:
+            - text: Out Of Stock
+            - generic [ref=e546] [cursor=pointer]: 
+        - generic [ref=e547]:
+          - generic [ref=e549]: 
+          - generic [ref=e550]:
+            - text: Pre-Order
+            - generic [ref=e551] [cursor=pointer]: 
+        - generic [ref=e553]:
+          - heading "Apple Cinema 30\"" [level=4] [ref=e554]:
+            - link "Apple Cinema 30\"" [ref=e555] [cursor=pointer]:
+              - /url: https://demo2.openwebcreations.eu/index.php?route=product/product&product_id=42
+          - paragraph [ref=e556]: The 30-inch Apple Cinema HD Display delivers an amazing 2560 x 1600 pixel resolution. Designed sp..
+          - paragraph [ref=e557]:
+            - text: $102.85 $121.00
+            - generic [ref=e558]: "Ex Tax: $85.00"
+        - generic [ref=e559]:
+          - button "Add to Cart" [ref=e560] [cursor=pointer]
+          - button "" [ref=e561] [cursor=pointer]:
+            - generic [ref=e562]: 
+          - button "" [ref=e563] [cursor=pointer]:
+            - generic [ref=e564]: 
+      - generic [ref=e566]:
+        - link "Canon EOS 5D" [ref=e568] [cursor=pointer]:
+          - /url: https://demo2.openwebcreations.eu/index.php?route=product/product&product_id=30
+          - img "Canon EOS 5D" [ref=e569]
+        - generic [ref=e570]:
+          - generic [ref=e572]: 
+          - generic [ref=e573]:
+            - text: Only 4 items left
+            - generic [ref=e574] [cursor=pointer]: 
+        - generic [ref=e575]:
+          - generic [ref=e577]: 
+          - generic [ref=e578]:
+            - text: 2-3 Days
+            - generic [ref=e579] [cursor=pointer]: 
+        - generic [ref=e581]:
+          - heading "Canon EOS 5D" [level=4] [ref=e582]:
+            - link "Canon EOS 5D" [ref=e583] [cursor=pointer]:
+              - /url: https://demo2.openwebcreations.eu/index.php?route=product/product&product_id=30
+          - paragraph [ref=e584]: Canon's press material for the EOS 5D states that it 'defines (a) new D-SLR category', while we're n..
+          - paragraph [ref=e585]:
+            - text: $121.00
+            - generic [ref=e586]: "Ex Tax: $100.00"
+        - generic [ref=e587]:
+          - button " Add to Cart" [ref=e588] [cursor=pointer]:
+            - generic [ref=e589]: 
+            - text: Add to Cart
+          - button "" [ref=e590] [cursor=pointer]:
+            - generic [ref=e591]: 
+          - button "" [ref=e592] [cursor=pointer]:
+            - generic [ref=e593]: 
+      - generic [ref=e595]:
+        - generic:
+          - link "EU VAT Compliant":
+            - /url: https://demo2.openwebcreations.eu/index.php?route=product/product&product_id=50
+            - img "EU VAT Compliant"
+        - generic [ref=e596]:
+          - generic [ref=e598]: 
+          - generic [ref=e599]:
+            - text: 400+
+            - generic [ref=e600] [cursor=pointer]: 
+        - generic [ref=e601]:
+          - generic [ref=e603]: 
+          - generic [ref=e604]:
+            - text: 2-3 Days
+            - generic [ref=e605] [cursor=pointer]: 
+        - generic [ref=e607]:
+          - heading "EU VAT Compliant" [level=4] [ref=e608]:
+            - link "EU VAT Compliant" [ref=e609] [cursor=pointer]:
+              - /url: https://demo2.openwebcreations.eu/index.php?route=product/product&product_id=50
+          - paragraph [ref=e610]: Test EU VAT Compliant downloadable product..
+          - paragraph [ref=e611]:
+            - text: $70.93
+            - generic [ref=e612]: "Ex Tax: $70.93"
+        - generic [ref=e613]:
+          - button " Add to Cart" [ref=e614] [cursor=pointer]:
+            - generic [ref=e615]: 
+            - text: Add to Cart
+          - button "" [ref=e616] [cursor=pointer]:
+            - generic [ref=e617]: 
+          - button "" [ref=e618] [cursor=pointer]:
+            - generic [ref=e619]: 
+      - generic [ref=e621]:
+        - generic:
+          - link "HP LP3065":
+            - /url: https://demo2.openwebcreations.eu/index.php?route=product/product&product_id=47
+            - img "HP LP3065"
+        - generic [ref=e622]:
+          - generic [ref=e624]: 
+          - generic [ref=e625]:
+            - text: 400+
+            - generic [ref=e626] [cursor=pointer]: 
+        - generic [ref=e627]:
+          - generic [ref=e629]: 
+          - generic [ref=e630]:
+            - text: 2-3 Days
+            - generic [ref=e631] [cursor=pointer]: 
+        - generic [ref=e633]:
+          - heading "HP LP3065" [level=4] [ref=e634]:
+            - link "HP LP3065" [ref=e635] [cursor=pointer]:
+              - /url: https://demo2.openwebcreations.eu/index.php?route=product/product&product_id=47
+          - paragraph [ref=e636]: Stop your co-workers in their tracks with the stunning new 30-inch diagonal HP LP3065 Flat Panel ..
+          - paragraph [ref=e637]:
+            - text: $121.00
+            - generic [ref=e638]: "Ex Tax: $100.00"
+        - generic [ref=e639]:
+          - button " Add to Cart" [ref=e640] [cursor=pointer]:
+            - generic [ref=e641]: 
+            - text: Add to Cart
+          - button "" [ref=e642] [cursor=pointer]:
+            - generic [ref=e643]: 
+          - button "" [ref=e644] [cursor=pointer]:
+            - generic [ref=e645]: 
+  - contentinfo [ref=e646]:
+    - generic [ref=e647]:
+      - generic [ref=e648]:
+        - generic [ref=e649]:
+          - heading "Information" [level=5] [ref=e650]
+          - list [ref=e651]:
+            - listitem [ref=e652]:
+              - link "Demo Replace Anywhere" [ref=e653] [cursor=pointer]:
+                - /url: https://demo2.openwebcreations.eu/index.php?route=information/information&information_id=12
+            - listitem [ref=e654]:
+              - link "About Us" [ref=e655] [cursor=pointer]:
+                - /url: https://demo2.openwebcreations.eu/index.php?route=information/information&information_id=4
+            - listitem [ref=e656]:
+              - link "Delivery Information" [ref=e657] [cursor=pointer]:
+                - /url: https://demo2.openwebcreations.eu/index.php?route=information/information&information_id=6
+            - listitem [ref=e658]:
+              - link "Privacy Policy" [ref=e659] [cursor=pointer]:
+                - /url: https://demo2.openwebcreations.eu/index.php?route=information/information&information_id=3
+            - listitem [ref=e660]:
+              - link "Terms & Conditions" [ref=e661] [cursor=pointer]:
+                - /url: https://demo2.openwebcreations.eu/index.php?route=information/information&information_id=5
+        - generic [ref=e662]:
+          - heading "Customer Service" [level=5] [ref=e663]
+          - list [ref=e664]:
+            - listitem [ref=e665]:
+              - link "Contact Us" [ref=e666] [cursor=pointer]:
+                - /url: https://demo2.openwebcreations.eu/index.php?route=information/contact
+            - listitem [ref=e667]:
+              - link "Returns" [ref=e668] [cursor=pointer]:
+                - /url: https://demo2.openwebcreations.eu/index.php?route=account/return/add
+            - listitem [ref=e669]:
+              - link "Site Map" [ref=e670] [cursor=pointer]:
+                - /url: https://demo2.openwebcreations.eu/index.php?route=information/sitemap
+        - generic [ref=e671]:
+          - heading "Extras" [level=5] [ref=e672]
+          - list [ref=e673]:
+            - listitem [ref=e674]:
+              - link "Brands" [ref=e675] [cursor=pointer]:
+                - /url: https://demo2.openwebcreations.eu/index.php?route=product/manufacturer
+            - listitem [ref=e676]:
+              - link "Gift Vouchers" [ref=e677] [cursor=pointer]:
+                - /url: https://demo2.openwebcreations.eu/index.php?route=account/voucher
+            - listitem [ref=e678]:
+              - link "Affiliates" [ref=e679] [cursor=pointer]:
+                - /url: https://demo2.openwebcreations.eu/index.php?route=affiliate/account
+            - listitem [ref=e680]:
+              - link "Specials" [ref=e681] [cursor=pointer]:
+                - /url: https://demo2.openwebcreations.eu/index.php?route=product/special
+        - generic [ref=e682]:
+          - heading "My Account" [level=5] [ref=e683]
+          - list [ref=e684]:
+            - listitem [ref=e685]:
+              - link "My Account" [ref=e686] [cursor=pointer]:
+                - /url: https://demo2.openwebcreations.eu/index.php?route=account/account
+            - listitem [ref=e687]:
+              - link "Order History" [ref=e688] [cursor=pointer]:
+                - /url: https://demo2.openwebcreations.eu/index.php?route=account/order
+            - listitem [ref=e689]:
+              - link "Wish List" [ref=e690] [cursor=pointer]:
+                - /url: https://demo2.openwebcreations.eu/index.php?route=account/wishlist
+            - listitem [ref=e691]:
+              - link "Newsletter" [ref=e692] [cursor=pointer]:
+                - /url: https://demo2.openwebcreations.eu/index.php?route=account/newsletter
+      - separator [ref=e693]
+      - paragraph [ref=e694]:
+        - text: Powered By
+        - link "OpenCart" [ref=e695] [cursor=pointer]:
+          - /url: http://www.opencart.com
+        - text: and
+        - link "Open Web Creations" [ref=e696] [cursor=pointer]:
+          - /url: http://www.openwebcreations.nl
+        - text: Open Web Creations Demo © 2026
+```
+
+# Test source
+
+```ts
+  1  | const { test, expect } = require('@playwright/test');
+  2  | 
+  3  | test.describe('PRODUCT TESTS', () => {
+  4  | 
+  5  |   test('TC06 Product Browsing', async ({ page }) => {
+  6  |     await page.goto('https://demo2.openwebcreations.eu/');
+  7  | 
+  8  |     await page.click('text=Phones & PDAs');
+  9  | 
+  10 |     await expect(page.locator('.product-thumb').first()).toBeVisible();
+  11 |   });
+  12 | 
+  13 |   test('TC08 Search Product', async ({ page }) => {
+  14 |     await page.goto('https://demo2.openwebcreations.eu/');
+  15 | 
+  16 |     await page.fill('input[name="search"]', 'iPhone');
+  17 |     await page.press('input[name="search"]', 'Enter');
+  18 | 
+  19 |     await expect(page.locator('body')).toBeVisible();
+  20 |   });
+  21 | 
+  22 |   test('TC09 Invalid Search', async ({ page }) => {
+> 23 |     await page.goto('https://demo2.openwebcreations.eu/');
+     |                ^ Error: page.goto: Test timeout of 30000ms exceeded.
+  24 | 
+  25 |     await page.fill('input[name="search"]', 'invalidxyz123');
+  26 |     await page.press('input[name="search"]', 'Enter');
+  27 | 
+  28 |     await expect(page.locator('body')).toBeVisible();
+  29 |   });
+  30 | 
+  31 | });
+```
