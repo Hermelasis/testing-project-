@@ -1,8 +1,10 @@
+const { expect } = require('@playwright/test');
+
 class LoginPage {
   constructor(page) {
     this.page = page;
-    this.myAccount = page.locator('text=My Account');
-    this.loginLink = page.locator('text=Login');
+    this.myAccountMenu = page.locator('a[title="My Account"]');
+    this.loginLink = page.getByRole('link', { name: 'Login' });
     this.email = page.locator('#input-email');
     this.password = page.locator('#input-password');
     this.loginBtn = page.locator('input[value="Login"]');
@@ -10,9 +12,17 @@ class LoginPage {
   }
 
   async open() {
-    await this.page.goto('https://demo2.openwebcreations.eu/');
-    await this.myAccount.click();
+    await this.page.goto('/index.php?route=account/login', {
+      waitUntil: 'domcontentloaded',
+    });
+    await expect(this.email).toBeVisible();
+  }
+
+  async openFromHome() {
+    await this.page.goto('/', { waitUntil: 'domcontentloaded' });
+    await this.myAccountMenu.click();
     await this.loginLink.click();
+    await expect(this.page).toHaveURL(/route=account\/login/);
   }
 
   async login(email, pass) {
